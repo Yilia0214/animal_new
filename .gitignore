@@ -1,0 +1,13 @@
+﻿.venv/
+venv/
+media/
+model/data/
+model/data/动物十大分类
+__pycache__/
+.idea/
+*.exe
+*.sqlite3
+static
+/model/动物十大分类/
+data/
+*.h5

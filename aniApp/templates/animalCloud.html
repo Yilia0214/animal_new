@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+{% if messages %}
+    <script>
+        {% for message in messages %}
+            alert('{{ message }}')
+        {% endfor %}
+    </script>
+{% endif %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="Content-Language" content="en"/>
+    <meta name="msapplication-TileColor" content="#2d89ef">
+    <meta name="theme-color" content="#4188c9">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="MobileOptimized" content="320">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon"/>
+    <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico"/>
+    <!-- Generated: 2018-04-06 16:27:42 +0200 -->
+    <title>动物图片识别系统</title>
+    <script src="/static/assets/js/echarts.js"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,400,400i,500,500i,600,600i,700,700i&amp;subset=latin-ext">
+    <script src="/static/assets/js/require.min.js"></script>
+
+    <script>
+        requirejs.config({
+            baseUrl: '.'
+        });
+    </script>
+    <!-- Dashboard Core -->
+    <link href="/static/assets/css/dashboard.css" rel="stylesheet"/>
+    <script src="/static/assets/js/dashboard.js"></script>
+    <!-- c3.js Charts Plugin -->
+    <link href="/static/assets/plugins/charts-c3/plugin.css" rel="stylesheet"/>
+    <script src="/static/assets/plugins/charts-c3/plugin.js"></script>
+    <!-- Google Maps Plugin -->
+    <link href="/static/assets/plugins/maps-google/plugin.css" rel="stylesheet"/>
+    <script src="/static/assets/plugins/maps-google/plugin.js"></script>
+    <!-- Input Mask Plugin -->
+    <script src="/static/assets/plugins/input-mask/plugin.js"></script>
+</head>
+<body class="">
+<div class="page">
+    <div class="page-main">
+        <div class="header py-4">
+            <div class="container">
+                <div class="d-flex">
+                    <a class="header-brand" href="#">
+                        <img src="/static/demo/logo.svg" class="header-brand-img" alt="tabler logo">
+                        <span>动物图片识别分类系统</span>
+                    </a>
+                    <div class="d-flex order-lg-2 ml-auto">
+                        <div class="dropdown">
+                            <a href="#" class="nav-link pr-0 leading-none" data-toggle="dropdown">
+                                <span class="avatar"
+                                      style="background-image: url(/media/{{ userInfo.avatar }})"></span>
+                                <span class="ml-2 d-none d-lg-block">
+                      <span class="text-default">{{ userInfo.username }}</span>
+                      <small class="text-muted d-block mt-1">用户</small>
+                    </span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow">
+                                <a class="dropdown-item" href="/aniApp/editProfile/">
+                                    <i class="dropdown-icon fe fe-user"></i> 个人信息
+                                </a>
+                                <a class="dropdown-item" href="/aniApp/editPassword/">
+                                    <i class="dropdown-icon fe fe-settings"></i> 修改密码
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="/aniApp/logOut/">
+                                    <i class="dropdown-icon fe fe-log-out"></i> 退出登录
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="header-toggler d-lg-none ml-3 ml-lg-0" data-toggle="collapse"
+                       data-target="#headerMenuCollapse">
+                        <span class="header-toggler-icon"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="header collapse d-lg-flex p-0" id="headerMenuCollapse">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-3 ml-auto">
+                        <form class="input-icon my-3 my-lg-0" action="/aniApp/table/" method="POST">
+                            <input name="title" class="form-control header-search" placeholder="Search&hellip;"
+                                   tabindex="1">
+                            <div class="input-icon-addon">
+                                <i class="fe fe-search"></i>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-lg order-lg-first">
+                        <ul class="nav nav-tabs border-0 flex-column flex-lg-row">
+                            <li class="nav-item">
+                                <a href="/aniApp/home/" class="nav-link"><i class="fe fe-home"></i> 首页统计</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/aniApp/table/" class="nav-link" data-toggle=""><i
+                                        class="fe fe-box"></i> 动物大全</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/aniApp/editPassword/" class="nav-link" data-toggle=""><i
+                                        class="fe fe-calendar"></i> 修改密码</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/aniApp/editProfile/" class="nav-link" data-toggle=""><i
+                                        class="fe fe-file"></i> 信息管理</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="/aniApp/model/" class="nav-link"><i class="fe fe-check-square"></i>
+                                    人工智能(动物分类)</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/aniApp/animalCloud/" class="nav-link active"><i class="fe fe-cloud"></i> 动物词云</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="my-3 my-md-5">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">
+                        动物词云图
+                    </h1>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h3 class="card-title">词云图</h3>
+                                <div class="row">
+                                    <img src="/static/cloudImg/descCloud.png" alt=""
+                                         style="width: 40%;height: 40%;display: block;margin: 0 auto">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row row-cards row-deck">
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <div class="container">
+
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="row align-items-center flex-row-reverse">
+                <div class="col-auto ml-lg-auto">
+                    <div class="row align-items-center">
+                        {#                        <div class="col-auto">#}
+                        {#                            <ul class="list-inline list-inline-dots mb-0">#}
+                        {#                                <li class="list-inline-item"><a href="/static/docs/index.html">Documentation</a></li>#}
+                        {#                                <li class="list-inline-item"><a href="./faq.html">FAQ</a></li>#}
+                        {#                            </ul>#}
+                        {#                        </div>#}
+                        {#                        <div class="col-auto">#}
+                        {#                            <a href="" class="btn btn-outline-primary btn-sm">Source code</a>#}
+                        {#                        </div>#}
+                    </div>
+                </div>
+                <div class="col-12 col-lg-auto mt-3 mt-lg-0 text-center">
+                    Copyright &copy; 2025.动物图片识别系统.<a target="_blank" href=""></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+</body>
+<script>
+    var chartDom = document.getElementById('mainA');
+    var myChart = echarts.init(chartDom);
+    var option;
+
+    // This example requires ECharts v5.5.0 or later
+    option = {
+
+        tooltip: {
+            trigger: 'item'
+        },
+        legend: {
+            top: '2%',
+            left: 'center'
+        },
+        series: [
+            {
+                name: '动物',
+                type: 'pie',
+                radius: ['50%', '70%'],
+                center: ['50%', '70%'],
+                // adjust the start and end angle
+                startAngle: 180,
+                endAngle: 360,
+                data: [
+                    {value: 1048, name: 'Search Engine'},
+                    {value: 735, name: 'Direct'},
+                    {value: 580, name: 'Email'},
+                    {value: 484, name: 'Union Ads'},
+                    {value: 300, name: 'Video Ads'}
+                ]
+            }
+        ]
+    };
+
+    option && myChart.setOption(option);
+</script>
+
+<script>
+    var chartDom = document.getElementById('mainB');
+    var myChart = echarts.init(chartDom);
+    var option;
+
+    // prettier-ignore
+    let dataAxis = {{ xData|safe }};
+    // prettier-ignore
+    let data = {{ yData|safe }};
+    let yMax = 80;
+    let dataShadow = [];
+    for (let i = 0; i < data.length; i++) {
+        dataShadow.push(yMax);
+    }
+    option = {
+        xAxis: {
+            data: dataAxis,
+            axisLabel: {
+                inside: true,
+                color: '#fff'
+            },
+            axisTick: {
+                show: false
+            },
+            axisLine: {
+                show: false
+            },
+            z: 10
+        },
+        yAxis: {
+            axisLine: {
+                show: false
+            },
+            axisTick: {
+                show: false
+            },
+            axisLabel: {
+                color: '#999'
+            }
+        },
+        dataZoom: [
+            {
+                type: 'inside'
+            }
+        ],
+        series: [
+            {
+                type: 'bar',
+                showBackground: true,
+                itemStyle: {
+                    color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                        {offset: 0, color: '#83bff6'},
+                        {offset: 0.5, color: '#188df0'},
+                        {offset: 1, color: '#188df0'}
+                    ])
+                },
+                emphasis: {
+                    itemStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            {offset: 0, color: '#2378f7'},
+                            {offset: 0.7, color: '#2378f7'},
+                            {offset: 1, color: '#83bff6'}
+                        ])
+                    }
+                },
+                data: data
+            }
+        ]
+    };
+    // Enable data zoom when user click bar.
+    const zoomSize = 6;
+    myChart.on('click', function (params) {
+        console.log(dataAxis[Math.max(params.dataIndex - zoomSize / 2, 0)]);
+        myChart.dispatchAction({
+            type: 'dataZoom',
+            startValue: dataAxis[Math.max(params.dataIndex - zoomSize / 2, 0)],
+            endValue:
+                dataAxis[Math.min(params.dataIndex + zoomSize / 2, data.length - 1)]
+        });
+    });
+
+    option && myChart.setOption(option);
+</script>
+</html>
